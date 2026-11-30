@@ -35,7 +35,7 @@ if ($faltan) {
     exit(1);
 }
 
-Log::info('Auto Evaluar ' . Version::VERSION . ' (PHP ' . PHP_VERSION . ')');
+Log::info('Plugin Grade My Exam ' . Version::VERSION . ' (PHP ' . PHP_VERSION . ')');
 Log::info(sprintf(
     'Moodle: %s | modelo: %s | hosts permitidos: %s | transcripciones: %s',
     $config->moodleUrl, $config->geminiModel, implode(', ', $config->allowedFileHosts),
@@ -58,7 +58,7 @@ if ($config->pdfModo === 'directo') {
     $carpeta = sys_get_temp_dir() . '/aiocr_comprobar_' . bin2hex(random_bytes(4));
     try {
         mkdir($carpeta);
-        file_put_contents("$carpeta/prueba.pdf", PdfSimple::crear(['Auto Evaluar']));
+        file_put_contents("$carpeta/prueba.pdf", PdfSimple::crear(['Plugin Grade My Exam']));
         (new PdfImagick())->convertir("$carpeta/prueba.pdf", 72, 1);
         Log::info('Imagick + Ghostscript: conversión de PDF a imagen OK');
     } catch (\Throwable $e) {

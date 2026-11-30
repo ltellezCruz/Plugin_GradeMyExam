@@ -32,7 +32,7 @@ function aiocr_guardar_ajuste(string $nombre, $valor): void {
     echo "  $nombre = " . str_replace("\n", ', ', (string) $valor) . "\n";
 }
 
-echo "Configurando Moodle para Auto Evaluar...\n";
+echo "Configurando Moodle para Plugin Grade My Exam...\n";
 
 aiocr_guardar_ajuste('enablewebservices', 1);
 aiocr_guardar_ajuste('enablemobilewebservice', 1);

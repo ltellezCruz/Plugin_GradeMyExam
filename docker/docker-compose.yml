@@ -1,4 +1,4 @@
-# Entorno completo de Auto Evaluar en contenedores.
+# Entorno completo de Plugin Grade My Exam en contenedores.
 #
 #   docker compose up -d --build      (desde esta carpeta, con .env creado)
 #
@@ -55,8 +55,8 @@ services:
       MOODLE_ADMIN_USER: ${MOODLE_ADMIN_USER:-admin}
       MOODLE_ADMIN_PASSWORD: ${MOODLE_ADMIN_PASSWORD:?Define MOODLE_ADMIN_PASSWORD en docker/.env}
       MOODLE_ADMIN_EMAIL: ${MOODLE_ADMIN_EMAIL:-admin@example.com}
-      MOODLE_SITE_NAME: ${MOODLE_SITE_NAME:-Auto Evaluar}
-      MOODLE_SITE_SHORTNAME: ${MOODLE_SITE_SHORTNAME:-autoevaluar}
+      MOODLE_SITE_NAME: ${MOODLE_SITE_NAME:-Plugin Grade My Exam}
+      MOODLE_SITE_SHORTNAME: ${MOODLE_SITE_SHORTNAME:-grademyexam}
       AIOCR_FASTAPI_URL: http://servicio:8000
       AIOCR_FASTAPI_TIMEOUT: ${AIOCR_FASTAPI_TIMEOUT:-240}
       AIOCR_SERVICE_KEY: ${AIOCR_SERVICE_KEY:?Define AIOCR_SERVICE_KEY en docker/.env}
@@ -86,7 +86,7 @@ services:
     command: ["bash", "-c", "while true; do runuser -u www-data -- php /var/www/html/admin/cli/cron.php > /dev/null; sleep 60; done"]
 
   servicio:
-    # Servicio PHP de Auto Evaluar (php-service/): Apache + PHP + Imagick + Ghostscript.
+    # Servicio PHP de Plugin Grade My Exam (php-service/): Apache + PHP + Imagick + Ghostscript.
     build:
       context: ../php-service
     restart: unless-stopped

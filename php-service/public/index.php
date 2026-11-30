@@ -5,7 +5,7 @@
 //
 //     GET  /                               estado y versión (sin clave)
 //     GET  /moodle/info                    prueba el token de Moodle (con clave)
-//     POST /ia/generar-retroalimentacion   el botón "Auto Evaluar" (con clave)
+//     POST /ia/generar-retroalimentacion   el botón "Plugin Grade My Exam" (con clave)
 //     GET  /docs                           descripción de la API (solo con ENABLE_DOCS=true)
 //
 // Ejecución (desde php-service/):
@@ -87,7 +87,7 @@ try {
             throw new ErrorHttp(404, 'Not Found');
         }
         responder(200, [
-            'titulo' => 'Auto Evaluar - servicio PHP',
+            'titulo' => 'Plugin Grade My Exam - servicio PHP',
             'version' => Version::VERSION,
             'rutas' => [
                 'GET /' => 'Estado y versión. Sin clave.',

@@ -4,7 +4,7 @@
 // Metadatos de versión del subplugin de retroalimentación assignfeedback_aiocr.
 //
 // Este subplugin cuelga de mod_assign (mod/assign/feedback/aiocr) y añade
-// un botón "Auto Evaluar" a la pantalla de calificación
+// un botón "Plugin Grade My Exam" a la pantalla de calificación
 // de tareas, sin modificar ni un solo archivo del núcleo de Moodle.
 
 defined('MOODLE_INTERNAL') || die();

@@ -1,12 +1,12 @@
 # Modalidad 1: Moodle local en Windows con el paquete oficial
 
-Esta guía arma todo el entorno en un solo equipo Windows: Moodle 4.5 (paquete oficial con Apache, MariaDB y PHP), el plugin Auto Evaluar y el servicio PHP. Todo usa el PHP que trae el paquete de Moodle: no hace falta Python.
+Esta guía arma todo el entorno en un solo equipo Windows: Moodle 4.5 (paquete oficial con Apache, MariaDB y PHP), Plugin Grade My Exam y el servicio PHP. Todo usa el PHP que trae el paquete de Moodle: no hace falta Python.
 
 Al terminar tendrás:
 
 ```
  Navegador ──▶ http://localhost  (Moodle + plugin, puerto 80)
-                     │  clic en «Auto Evaluar»
+                     │  clic en «Plugin Grade My Exam»
                      ▼
               http://127.0.0.1:8000  (servicio PHP) ──▶ Gemini (internet)
 ```
@@ -27,7 +27,7 @@ Se probó con Windows 11, Moodle 4.5.13+ y el PHP 8.2.4 del paquete. Sin Imagick
 | Clave de Gemini | [Google AI Studio](https://aistudio.google.com/apikey). |
 
 En esta guía:
-- `<REPO>` es la carpeta del repositorio `auto-evaluar`.
+- `<REPO>` es la carpeta del repositorio `Plugin_GradeMyExam`.
 - `<CARPETA_MOODLE>` es la carpeta donde extraes el paquete de Moodle.
 
 Ambas pueden tener espacios en la ruta.
@@ -191,7 +191,7 @@ Primero aparece un resumen de la configuración (y un aviso si falta Imagick o G
 > Para probar el botón, los permisos y el guardado **sin el servicio ni Gemini**, elige «Prueba (sin IA)» en **Proveedor de IA** (paso 7.1). El botón guarda un texto fijo que lista los archivos recibidos. Vuelve a «FastAPI (Gemini)» para evaluar de verdad.
 
 1. En Moodle: curso → tarea → **Ver todas las entregas** → **Calificar** en la fila del estudiante.
-2. Debajo de «Calificación» aparece el botón **Auto Evaluar**. Dale clic una sola vez.
+2. Debajo de «Calificación» aparece el botón **Plugin Grade My Exam**. Dale clic una sola vez.
 3. Aparece «Procesando con IA...». Al terminar, sale «Retroalimentación generada. Recargando...».
 4. El texto queda en **Comentarios de retroalimentación** y la calificación numérica no cambia.
 5. Si la entrega tiene varios archivos, se procesan todos en orden, junto con el texto en línea si lo hay. Los archivos que no son PDF ni imagen se omiten.

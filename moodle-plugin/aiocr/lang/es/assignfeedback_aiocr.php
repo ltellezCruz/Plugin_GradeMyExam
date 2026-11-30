@@ -1,16 +1,16 @@
 <?php
-// Textos en español de assignfeedback_aiocr («Auto Evaluar»).
+// Textos en español de assignfeedback_aiocr («Plugin Grade My Exam»).
 // Debe tener las mismas claves que lang/en/assignfeedback_aiocr.php.
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Auto Evaluar';
-$string['enabled'] = 'Auto Evaluar';
+$string['pluginname'] = 'Plugin Grade My Exam';
+$string['enabled'] = 'Plugin Grade My Exam';
 $string['enabled_help'] = 'Si está activado, el profesor puede pedir una retroalimentación generada con IA para la entrega de un estudiante desde la pantalla de calificación. La entrega se envía a Google Gemini (o al proveedor de IA configurado) y el resultado se guarda en los comentarios de retroalimentación, sin cambiar la calificación.';
 $string['default'] = 'Activado por defecto';
 
 // Capacidad.
-$string['aiocr:generate'] = 'Generar retroalimentación con IA (Auto Evaluar)';
+$string['aiocr:generate'] = 'Generar retroalimentación con IA (Plugin Grade My Exam)';
 
 // Configuración en Administración del sitio.
 $string['settings:provider'] = 'Proveedor de IA';
@@ -24,7 +24,7 @@ $string['provider:fastapi_adapter'] = 'Servicio externo (php-service)';
 $string['provider:mock_adapter'] = 'Prueba (sin IA)';
 
 // Pantalla de calificación (plantilla y JavaScript).
-$string['requestfeedback'] = 'Auto Evaluar';
+$string['requestfeedback'] = 'Plugin Grade My Exam';
 $string['processing'] = 'Procesando con IA...';
 $string['feedbackgenerated'] = 'Retroalimentación generada. Recargando...';
 $string['generatedon'] = 'Retroalimentación con IA generada el {$a}';
@@ -34,7 +34,7 @@ $string['networkerror'] = 'Error de red:';
 // Errores.
 $string['nosubmission'] = 'Este estudiante no tiene una entrega para procesar.';
 $string['erroraiservice'] = 'Error al conectar con el servicio de IA: {$a}';
-$string['error:nourl'] = 'No se ha configurado la URL del servicio externo (Administración del sitio > Extensiones > Tarea > Extensiones de retroalimentación > Auto Evaluar).';
+$string['error:nourl'] = 'No se ha configurado la URL del servicio externo (Administración del sitio > Extensiones > Tarea > Extensiones de retroalimentación > Plugin Grade My Exam).';
 $string['error:connect'] = 'No se pudo conectar con el servicio externo ({$a->url}): {$a->error}';
 $string['error:keyrejected'] = 'El servicio externo rechazó la clave. Revisa que «Clave del servicio externo» en la configuración del plugin sea igual a SERVICE_API_KEY en el .env del servicio.';
 $string['error:service'] = 'Servicio externo ({$a->code}): {$a->detail}';
@@ -63,7 +63,7 @@ $string['settings:save_transcription_help'] = 'Guarda la transcripción de cada 
 $string['settings:heading_service'] = 'Servicio externo (opcional)';
 $string['settings:heading_service_desc'] = 'Solo para el proveedor «Servicio externo»: el php-service aparte de las versiones hasta la 0.4.0.';
 $string['provider:gemini_adapter'] = 'Gemini (directo, sin servicio externo)';
-$string['error:nogeminikey'] = 'No se ha configurado la clave de la API de Gemini (Administración del sitio > Extensiones > Tarea > Extensiones de retroalimentación > Auto Evaluar).';
+$string['error:nogeminikey'] = 'No se ha configurado la clave de la API de Gemini (Administración del sitio > Extensiones > Tarea > Extensiones de retroalimentación > Plugin Grade My Exam).';
 $string['error:busy'] = 'Ya hay {$a} evaluaciones en curso. Intenta de nuevo en un momento.';
 $string['error:filetoobig'] = 'El archivo «{$a->name}» pesa {$a->size} MB; el máximo es {$a->max} MB.';
 $string['error:toomanypages'] = 'La entrega tiene {$a->pages} páginas en total; el máximo es {$a->max}.';
@@ -90,7 +90,7 @@ $string['prepare:done'] = 'Contexto preparado ({$a} tokens). Revísalo y guarda 
 $string['prepare:cleared'] = 'Contexto preparado borrado. Las evaluaciones usarán el material tal cual.';
 $string['prepare:saved'] = 'Contexto preparado guardado.';
 $string['prepare:intro'] = 'Gemini lee una sola vez tu material de esta tarea (descripción, rúbrica, contexto y archivos) y lo ordena en preguntas, respuestas esperadas y criterios. Aquí lo revisas y corriges, y desde entonces guía la evaluación de cada estudiante. La IA solo sugiere niveles de la rúbrica; la nota la decides tú.';
-$string['prepare:disabled'] = 'Auto Evaluar no está activado en esta tarea (Configuración > Tipos de retroalimentación).';
+$string['prepare:disabled'] = 'Plugin Grade My Exam no está activado en esta tarea (Configuración > Tipos de retroalimentación).';
 $string['prepare:otherprovider'] = 'El proveedor de IA del sitio no evalúa dentro de Moodle («Gemini (directo)» o «Modelo local»): el contexto preparado solo lo usan esos proveedores. La preparación en sí usa Gemini.';
 $string['prepare:sources'] = 'Material del profesor encontrado';
 $string['prepare:source:rubric'] = 'Rúbrica o guía de evaluación en Moodle: {$a}';
@@ -125,8 +125,8 @@ $string['error:localmodel'] = 'Modelo local: {$a}';
 $string['error:norasterizer'] = 'El modelo local no lee PDF y este servidor no puede convertir PDF a imágenes: configura la ruta de Ghostscript (Administración del sitio > Servidor > Rutas del sistema) o instala la extensión imagick de PHP.';
 $string['error:rasterize'] = 'No se pudo convertir el PDF «{$a->name}» a imágenes: {$a->error}';
 // Privacidad.
-$string['privacy:metadata'] = 'El plugin Auto Evaluar guarda la transcripción, la respuesta y el estado de cada solicitud de retroalimentación generada con IA, asociados a una entrega y al profesor que la pidió, para fines de auditoría.';
-$string['privacy:metadata:assignfeedback_aiocr'] = 'Información de cada solicitud de retroalimentación de Auto Evaluar.';
+$string['privacy:metadata'] = 'Plugin Grade My Exam guarda la transcripción, la respuesta y el estado de cada solicitud de retroalimentación generada con IA, asociados a una entrega y al profesor que la pidió, para fines de auditoría.';
+$string['privacy:metadata:assignfeedback_aiocr'] = 'Información de cada solicitud de retroalimentación de Plugin Grade My Exam.';
 $string['privacy:metadata:assignfeedback_aiocr:grade'] = 'El registro de calificación al que se asocia la retroalimentación.';
 $string['privacy:metadata:assignfeedback_aiocr:provider'] = 'El proveedor de IA que generó la retroalimentación.';
 $string['privacy:metadata:assignfeedback_aiocr:rawresponse'] = 'La respuesta completa devuelta por el proveedor de IA.';

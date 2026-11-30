@@ -55,7 +55,7 @@ La página de ajustes del plugin dice si el servidor puede convertir PDF. Sin co
 
 ### 4. Configurar el plugin
 
-Extensiones → Tarea → Extensiones de retroalimentación → Auto Evaluar:
+Extensiones → Tarea → Extensiones de retroalimentación → Plugin Grade My Exam:
 
 | Ajuste | Valor |
 |---|---|

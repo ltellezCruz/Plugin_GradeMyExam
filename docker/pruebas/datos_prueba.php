@@ -1,5 +1,5 @@
 <?php
-// Crea un curso con una tarea (con Auto Evaluar activado), un estudiante y
+// Crea un curso con una tarea (con Plugin Grade My Exam activado), un estudiante y
 // una entrega con /tmp/entrega_prueba.pdf. Cada ejecución crea datos nuevos
 // (nombres con sufijo de fecha), así que se puede repetir.
 // Imprime "assignmentid userid" para boton.php.

@@ -1,6 +1,6 @@
 {
     "name": "auto-evaluar/auto-evaluar",
-    "description": "Auto Evaluar: plugin de Moodle (assignfeedback_aiocr) y servicio PHP que transcribe y evalúa entregas con Gemini.",
+    "description": "Plugin Grade My Exam: plugin de Moodle (assignfeedback_aiocr) y servicio PHP que transcribe y evalúa entregas con Gemini.",
     "type": "project",
     "license": "GPL-3.0-or-later",
     "require": {

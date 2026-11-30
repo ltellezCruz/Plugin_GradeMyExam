@@ -1,6 +1,6 @@
 <?php
 // Servicio.php
-// Puente entre Moodle (el botón "Auto Evaluar" del plugin
+// Puente entre Moodle (el botón "Plugin Grade My Exam" del plugin
 // assignfeedback_aiocr) y Gemini.
 //
 // Pipeline de /ia/generar-retroalimentacion:
@@ -159,7 +159,7 @@ final class Servicio
 
     // --- Pipeline: descarga + varias páginas + Gemini (2 pasos) ---
 
-    /** Lo que se ejecuta cuando el profesor le da clic a "Auto Evaluar"
+    /** Lo que se ejecuta cuando el profesor le da clic a "Plugin Grade My Exam"
      *  sobre la entrega de UN estudiante específico.
      *  $solicitud: el resultado de validarSolicitud(). */
     public function generarRetroalimentacion(array $solicitud, ?string $versionPlugin = null): array

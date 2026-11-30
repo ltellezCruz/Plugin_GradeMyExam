@@ -1,4 +1,4 @@
-# Actualizar Auto Evaluar
+# Actualizar Plugin Grade My Exam
 
 Esta guía es para quien ya tiene instalada una versión y quiere pasar a una nueva. Qué cambia en cada versión, si los componentes son compatibles entre sí y los pasos particulares de cada salto están en el [CHANGELOG](../CHANGELOG.md): **léelo antes de empezar**.
 
@@ -52,7 +52,7 @@ El script de despliegue respalda solo el **código** del plugin en `dist/backups
    ```
 
    El script muestra `Versión instalada X -> nueva Y`. Si la versión del repositorio es **anterior** a la instalada, se detiene sin tocar nada.
-3. Si hay ajustes nuevos, Moodle los registra. Revísalos en Administración del sitio → Extensiones → Módulos de actividades → Tarea → Extensiones de retroalimentación → Auto Evaluar.
+3. Si hay ajustes nuevos, Moodle los registra. Revísalos en Administración del sitio → Extensiones → Módulos de actividades → Tarea → Extensiones de retroalimentación → Plugin Grade My Exam.
 4. Compara `php-service\.env` con `.env.example` y agrega las variables nuevas que indique el CHANGELOG. Si falta una obligatoria, `run.bat` no enciende el servicio y te dice cuál es.
 5. Reinicia el servicio (Ctrl+C y `run.bat`) para que vuelva a revisar la configuración. El servicio PHP no tiene dependencias que instalar.
 
@@ -111,7 +111,7 @@ Si solo hay un problema con una versión nueva, casi siempre es más simple corr
 
 ## De 0.4.0 a 0.5.0: pasar al modo autónomo
 
-Actualiza el plugin como siempre (arriba). El proveedor no cambia solo. Para dejar de usar el servicio: Administración del sitio → Extensiones → Tarea → Extensiones de retroalimentación → Auto Evaluar → Proveedor de IA «Gemini (directo, sin servicio externo)» y la clave de Gemini. Prueba una entrega y después apaga el servicio. Ver [instalacion-autonoma.md](instalacion-autonoma.md).
+Actualiza el plugin como siempre (arriba). El proveedor no cambia solo. Para dejar de usar el servicio: Administración del sitio → Extensiones → Tarea → Extensiones de retroalimentación → Plugin Grade My Exam → Proveedor de IA «Gemini (directo, sin servicio externo)» y la clave de Gemini. Prueba una entrega y después apaga el servicio. Ver [instalacion-autonoma.md](instalacion-autonoma.md).
 
 ## Para quien publica una versión nueva
 
