@@ -8,6 +8,21 @@ Cada versión indica:
 
 Cómo actualizar paso a paso: [docs/actualizacion.md](docs/actualizacion.md).
 
+## 0.8.0 (plugin `2026113000`): Plugin Grade My Exam
+
+Esta versión parte del tag `v0.6.0` y cambia el nombre visible del proyecto a **Plugin Grade My Exam**. No contiene el modelo local con Ollama incorporado en `v0.7.0`. Las menciones de «Auto Evaluar» en las entradas anteriores describen el nombre que tenía cada versión.
+
+### Cambios
+
+- Nuevo nombre en la interfaz de Moodle (español e inglés), las guías, los mensajes del servicio y el nombre predeterminado del sitio Docker para instalaciones nuevas.
+- El plugin y el servicio pasan a `0.8.0`. El número interno de Moodle sube a `2026113000` para permitir la actualización desde `0.7.0`. No cambian las tablas ni los datos guardados.
+- Los identificadores técnicos `assignfeedback_aiocr`, `AutoEvaluar` y `auto-evaluar` de Composer y Docker se conservan para mantener la compatibilidad con instalaciones existentes.
+
+### Al actualizar
+
+1. Si en `0.7.0` elegiste «Modelo local (Ollama)», cambia primero el proveedor a «Gemini (directo)» o «Servicio externo» y configura su clave. `0.8.0` no incluye Ollama; dejarlo seleccionado produce un error de proveedor desconocido. Elige el proveedor deliberadamente antes de evaluar entregas.
+2. Despliega el plugin y el servicio de esta versión, actualiza Moodle y purga las cachés para ver el nuevo nombre. `docker/.env` existente conserva el nombre de sitio anterior: cambia `MOODLE_SITE_NAME` manualmente si también quieres renombrar ese sitio.
+
 ## 0.6.0 (plugin `2026111100`): rúbrica y contexto del profesor
 
 ### Cambios

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Prueba de punta a punta en el entorno Docker (con los contenedores encendidos):
 #   1. crea un curso, un estudiante y una entrega con entrega_prueba.pdf
-#   2. ejecuta lo mismo que el clic en "Auto Evaluar"
+#   2. ejecuta lo mismo que el clic en "Plugin Grade My Exam"
 #   3. muestra si el comentario quedó guardado
 #
 # Hace llamadas reales a Gemini (1 página: 2 llamadas).
@@ -22,5 +22,5 @@ echo "== Creando datos de prueba"
 read -r ASSIGNMENTID USERID < <(docker exec "$CONTENEDOR" runuser -u www-data -- php /tmp/datos_prueba.php | tail -1)
 echo "tarea $ASSIGNMENTID, estudiante $USERID"
 
-echo "== Ejecutando Auto Evaluar"
+echo "== Ejecutando Plugin Grade My Exam"
 docker exec "$CONTENEDOR" runuser -u www-data -- php /tmp/boton.php "$ASSIGNMENTID" "$USERID"

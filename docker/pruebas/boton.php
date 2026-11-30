@@ -1,5 +1,5 @@
 <?php
-// Ejecuta lo mismo que el clic en "Auto Evaluar" y muestra lo guardado.
+// Ejecuta lo mismo que el clic en "Plugin Grade My Exam" y muestra lo guardado.
 define('CLI_SCRIPT', true);
 require('/var/www/html/config.php');
 require_once($CFG->dirroot . '/mod/assign/locallib.php');

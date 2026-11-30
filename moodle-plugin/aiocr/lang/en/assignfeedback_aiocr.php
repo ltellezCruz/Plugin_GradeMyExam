@@ -1,16 +1,16 @@
 <?php
-// English strings for assignfeedback_aiocr ("Auto Evaluar").
+// English strings for assignfeedback_aiocr ("Plugin Grade My Exam").
 // Every key here must also exist in lang/es/assignfeedback_aiocr.php.
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Auto Evaluar';
-$string['enabled'] = 'Auto Evaluar';
+$string['pluginname'] = 'Plugin Grade My Exam';
+$string['enabled'] = 'Plugin Grade My Exam';
 $string['enabled_help'] = 'If enabled, the teacher can request AI-generated feedback for a student submission from the grading screen. The submission is sent to Google Gemini (or to the configured AI provider) and the result is saved in the feedback comments, without changing the grade.';
 $string['default'] = 'Enabled by default';
 
 // Capability.
-$string['aiocr:generate'] = 'Generate AI feedback with Auto Evaluar';
+$string['aiocr:generate'] = 'Generate AI feedback with Plugin Grade My Exam';
 
 // Site administration settings.
 $string['settings:provider'] = 'AI provider';
@@ -24,7 +24,7 @@ $string['provider:fastapi_adapter'] = 'External service (php-service)';
 $string['provider:mock_adapter'] = 'Test (no AI)';
 
 // Grading screen (template and JavaScript).
-$string['requestfeedback'] = 'Auto Evaluar';
+$string['requestfeedback'] = 'Plugin Grade My Exam';
 $string['processing'] = 'Processing with AI...';
 $string['feedbackgenerated'] = 'Feedback generated. Reloading...';
 $string['generatedon'] = 'AI feedback generated on {$a}';
@@ -34,7 +34,7 @@ $string['networkerror'] = 'Network error:';
 // Errors.
 $string['nosubmission'] = 'This student has no submission to process.';
 $string['erroraiservice'] = 'Error connecting to the AI service: {$a}';
-$string['error:nourl'] = 'The external service URL is not configured (Site administration > Plugins > Assignment > Feedback plugins > Auto Evaluar).';
+$string['error:nourl'] = 'The external service URL is not configured (Site administration > Plugins > Assignment > Feedback plugins > Plugin Grade My Exam).';
 $string['error:connect'] = 'Could not connect to the external service ({$a->url}): {$a->error}';
 $string['error:keyrejected'] = 'The external service rejected the key. Check that "External service key" in the plugin settings is identical to SERVICE_API_KEY in the service .env file.';
 $string['error:service'] = 'External service ({$a->code}): {$a->detail}';
@@ -63,7 +63,7 @@ $string['settings:save_transcription_help'] = 'Saves the transcription of each e
 $string['settings:heading_service'] = 'External service (optional)';
 $string['settings:heading_service_desc'] = 'Only for the "External service" provider: the separate php-service from versions up to 0.4.0.';
 $string['provider:gemini_adapter'] = 'Gemini (direct, no external service)';
-$string['error:nogeminikey'] = 'The Gemini API key is not configured (Site administration > Plugins > Assignment > Feedback plugins > Auto Evaluar).';
+$string['error:nogeminikey'] = 'The Gemini API key is not configured (Site administration > Plugins > Assignment > Feedback plugins > Plugin Grade My Exam).';
 $string['error:busy'] = '{$a} evaluations are already running. Try again in a moment.';
 $string['error:filetoobig'] = 'The file "{$a->name}" is {$a->size} MB; the maximum is {$a->max} MB.';
 $string['error:toomanypages'] = 'The submission has {$a->pages} pages in total; the maximum is {$a->max}.';
@@ -90,7 +90,7 @@ $string['prepare:done'] = 'Context prepared ({$a} tokens). Review it and save an
 $string['prepare:cleared'] = 'Prepared context deleted. Evaluations will use the material as is.';
 $string['prepare:saved'] = 'Prepared context saved.';
 $string['prepare:intro'] = 'Gemini reads your material for this assignment once (description, rubric, context and files) and organizes it into questions, expected answers and criteria. You review and correct it here, and every student evaluation is then guided by it. The AI only suggests rubric levels; the grade is yours.';
-$string['prepare:disabled'] = 'Auto Evaluar is not enabled in this assignment (Settings > Feedback types).';
+$string['prepare:disabled'] = 'Plugin Grade My Exam is not enabled in this assignment (Settings > Feedback types).';
 $string['prepare:otherprovider'] = 'The site AI provider is not "Gemini (direct)": the prepared context is only used by that provider.';
 $string['prepare:sources'] = 'Teacher material found';
 $string['prepare:source:rubric'] = 'Rubric or marking guide in Moodle: {$a}';
@@ -107,8 +107,8 @@ $string['contextstatus:prepared'] = 'Teacher context: prepared and reviewed';
 $string['contextstatus:outdated'] = 'Teacher context: prepared, but the material changed afterwards';
 $string['error:nocontext'] = 'There is no teacher material to prepare.';
 // Privacy.
-$string['privacy:metadata'] = 'The Auto Evaluar plugin stores the transcription, raw response and status of AI-generated feedback requests, linked to a specific submission and grader, for auditability.';
-$string['privacy:metadata:assignfeedback_aiocr'] = 'Information about each Auto Evaluar feedback request.';
+$string['privacy:metadata'] = 'Plugin Grade My Exam stores the transcription, raw response and status of AI-generated feedback requests, linked to a specific submission and grader, for auditability.';
+$string['privacy:metadata:assignfeedback_aiocr'] = 'Information about each Plugin Grade My Exam feedback request.';
 $string['privacy:metadata:assignfeedback_aiocr:grade'] = 'The grade record this AI feedback is linked to.';
 $string['privacy:metadata:assignfeedback_aiocr:provider'] = 'Which AI provider generated this feedback.';
 $string['privacy:metadata:assignfeedback_aiocr:rawresponse'] = 'The raw response returned by the AI provider.';

@@ -4,6 +4,8 @@
 
 Levanta cuatro contenedores con un solo comando. Moodle queda instalado y configurado para el plugin, sin pasos manuales en la administración.
 
+Los identificadores de Docker conservan `auto-evaluar` para que los comandos y volúmenes existentes sigan funcionando.
+
 ```
  navegador ──▶ http://localhost:8080 ──▶ moodle (Moodle 4.5 + plugin)
                                            │   ▲
@@ -74,7 +76,7 @@ Durante el arranque, `moodle` hace automáticamente lo que en la modalidad 1 son
 1. Entra a <http://localhost:8080> con el usuario `admin` (o el que pusiste en `MOODLE_ADMIN_USER`). El sitio se instala en inglés. Para usarlo en español: Site administration → Language → Language packs → instala «Español - Internacional (es)» y elígelo como idioma por defecto en Language settings.
 2. Crea un curso, una tarea con entrega de archivos y un estudiante de prueba con una entrega en PDF. Es la sección 3 de la [guía local](instalacion-local-windows.md#3-preparar-un-curso-de-prueba).
 3. En la tarea → Configuración → Tipos de retroalimentación, activa el plugin.
-4. Ver todas las entregas → Calificar → **Auto Evaluar**.
+4. Ver todas las entregas → Calificar → **Plugin Grade My Exam**.
 
 Las transcripciones quedan en `data/transcripciones/tarea_<id>/` del repositorio, cada una con un `.json` de metadatos (páginas, tokens, duración). Se borran solas a los `TRANSCRIPTIONS_DAYS` días (180 por defecto). Los logs de cada contenedor rotan a partir de 10 MB.
 

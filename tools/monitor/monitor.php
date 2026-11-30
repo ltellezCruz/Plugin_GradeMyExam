@@ -3,7 +3,7 @@
  * monitor.php
  * Mide cada INTERVALO segundos el uso de CPU, RAM, disco y red del equipo y
  * de los procesos de Moodle (web y base de datos) y del servicio PHP de
- * Auto Evaluar, y lo guarda en un CSV. Junto al CSV escribe un .json con
+ * Plugin Grade My Exam, y lo guarda en un CSV. Junto al CSV escribe un .json con
  * los datos del experimento, para poder reproducir y comparar mediciones.
  *
  * Uso (desde la raíz del repositorio):
@@ -27,7 +27,7 @@
  * macOS no está soportado.
  *
  * Identifica los procesos por nombre en Windows (paquete de Moodle/XAMPP) y
- * en Linux (Apache/PHP-FPM, MariaDB/MySQL). El servicio de Auto Evaluar es
+ * en Linux (Apache/PHP-FPM, MariaDB/MySQL). El servicio de Plugin Grade My Exam es
  * el proceso php cuyo comando incluye "php-service" (run.bat y run.sh lo
  * lanzan con la ruta completa). Con Docker Desktop, los procesos de los
  * contenedores corren dentro de una máquina virtual y no son visibles
@@ -392,7 +392,7 @@ function main(array $argv): int
     ];
     escribirMetadatos($archivoMeta, $metadatos);
 
-    echo "Monitor Auto Evaluar\n";
+    echo "Monitor Plugin Grade My Exam\n";
     echo "Intervalo: $intervalo segundos\n";
     echo "Archivo: $archivo\n";
     echo "Procesadores lógicos: $nCpu\n";

@@ -2,7 +2,7 @@
 
 > **Desde la 0.5.0 hay una forma más simple:** el plugin puede hacer todo solo, sin el servicio PHP, sin token y sin tocar «Seguridad HTTP». Ver [instalacion-autonoma.md](instalacion-autonoma.md). Esta guía es para usar el **servicio externo** (proveedor «Servicio externo (php-service)»).
 
-Esta guía es para quien ya tiene un Moodle funcionando (en Windows, Linux o macOS) y quiere agregarle el botón **Auto Evaluar**. Hay que instalar dos piezas:
+Esta guía es para quien ya tiene un Moodle funcionando (en Windows, Linux o macOS) y quiere agregarle el botón **Plugin Grade My Exam**. Hay que instalar dos piezas:
 
 1. **El plugin**, dentro de Moodle.
 2. **El servicio PHP** (`php-service/`), en el mismo servidor o en otro. Es el que descarga el PDF y habla con Gemini.
@@ -175,13 +175,13 @@ Para producción, lo recomendable es servir `php-service/public/` con Apache o N
 
 ```ini
 [Unit]
-Description=Auto Evaluar - servicio PHP
+Description=Plugin Grade My Exam - servicio PHP
 After=network-online.target
 
 [Service]
 User=aiocr
-WorkingDirectory=/opt/auto-evaluar/php-service
-ExecStart=/opt/auto-evaluar/php-service/run.sh 127.0.0.1
+WorkingDirectory=/opt/grade-my-exam/php-service
+ExecStart=/opt/grade-my-exam/php-service/run.sh 127.0.0.1
 Restart=on-failure
 
 [Install]
@@ -222,7 +222,7 @@ docker run -d --name aiocr-servicio --restart unless-stopped \
 ## 8. Comprueba
 
 1. **Desde el servidor del servicio:** pide `http://127.0.0.1:8000/moodle/info` con la cabecera de la clave, por ejemplo `curl -H "X-Aiocr-Key: <SERVICE_API_KEY>" http://127.0.0.1:8000/moodle/info`. Debe devolver un JSON con el nombre de tu sitio. Eso confirma el token y la conexión servicio → Moodle.
-2. **En Moodle:** tarea → Ver todas las entregas → Calificar → **Auto Evaluar** sobre una entrega en PDF de prueba.
+2. **En Moodle:** tarea → Ver todas las entregas → Calificar → **Plugin Grade My Exam** sobre una entrega en PDF de prueba.
 
 ## 9. Seguridad y datos
 

@@ -40,7 +40,7 @@ Administración del sitio → Extensiones → **Instalar complementos** → sube
 
 ## 4. Configura el plugin
 
-Administración del sitio → Extensiones → Módulos de actividades → Tarea → **Extensiones de retroalimentación** → Auto Evaluar:
+Administración del sitio → Extensiones → Módulos de actividades → Tarea → **Extensiones de retroalimentación** → Plugin Grade My Exam:
 
 | Ajuste | Valor |
 |---|---|
@@ -57,7 +57,7 @@ La sección «Servicio externo (opcional)» se deja como está: solo la usa el p
 
 ## 5. Actívalo en cada tarea
 
-Tarea → Configuración → **Tipos de retroalimentación** → activa «Auto Evaluar» junto a «Comentarios de retroalimentación» → Guardar.
+Tarea → Configuración → **Tipos de retroalimentación** → activa «Plugin Grade My Exam» junto a «Comentarios de retroalimentación» → Guardar.
 
 Pueden usar el botón los roles Profesor, Profesor sin permiso de edición y Gestor (capacidad `assignfeedback/aiocr:generate`).
 
@@ -67,7 +67,7 @@ Para que la evaluación siga lo que pides en cada tarea:
 
 1. **Material** (cualquiera, o varios):
    - una **rúbrica o guía de evaluación** de Moodle: Tarea → Calificación avanzada;
-   - en los ajustes de la tarea, sección Auto Evaluar: **«Contexto para la IA»** (respuestas esperadas, criterios, qué no penalizar) y **«Archivos del profesor para la IA»** (rúbrica, enunciado o solucionario en PDF, PNG o JPG);
+   - en los ajustes de la tarea, sección Plugin Grade My Exam: **«Contexto para la IA»** (respuestas esperadas, criterios, qué no penalizar) y **«Archivos del profesor para la IA»** (rúbrica, enunciado o solucionario en PDF, PNG o JPG);
    - la descripción y los archivos adicionales de la tarea también se usan.
 2. **Preparar:** en los ajustes de la tarea o en la pantalla de calificación, **«Preparar rúbrica con IA»** → «Generar con IA». Gemini ordena el material en preguntas, respuestas esperadas, criterios y vacíos por resolver.
 3. **Revisar:** corrige el texto (sobre todo las respuestas marcadas «propuesta por la IA, revisar» y la sección «Vacíos o ambigüedades») y pulsa «Guardar cambios».
@@ -77,7 +77,7 @@ Si cambias la rúbrica, el texto o los archivos después de preparar, la pantall
 
 ## 7. Prueba
 
-Tarea → Ver todas las entregas → Calificar → **Auto Evaluar** sobre una entrega en PDF, imagen o texto en línea. La retroalimentación aparece en «Comentarios de retroalimentación»; la calificación no cambia.
+Tarea → Ver todas las entregas → Calificar → **Plugin Grade My Exam** sobre una entrega en PDF, imagen o texto en línea. La retroalimentación aparece en «Comentarios de retroalimentación»; la calificación no cambia.
 
 ## Qué hace el plugin con la entrega
 

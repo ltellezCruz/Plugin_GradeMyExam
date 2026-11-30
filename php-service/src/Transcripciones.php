@@ -6,7 +6,7 @@
 //     <OUTPUT_DIR>/tarea_<assignmentid>/usuario_<userid>_<fecha>.txt   transcripción
 //     <OUTPUT_DIR>/tarea_<assignmentid>/usuario_<userid>_<fecha>.json  metadatos
 //
-// Cada clic en "Auto Evaluar" crea archivos nuevos (no se sobrescribe nada).
+// Cada clic en "Plugin Grade My Exam" crea archivos nuevos (no se sobrescribe nada).
 // Se usan los id numéricos de Moodle, no el nombre de usuario.
 //
 // Para que la carpeta no crezca sin límite, los archivos con más de

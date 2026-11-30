@@ -1,9 +1,11 @@
-# Auto Evaluar
+# Plugin Grade My Exam
 
 Plugin de retroalimentación para la actividad Tarea de Moodle 4.5 (`assignfeedback_aiocr`). Transcribe con Gemini el trabajo de un estudiante (PDF, imágenes o texto en línea), lo evalúa y guarda el resultado como comentario de retroalimentación.
 
 Trabajo de grado. Estado: prototipo (madurez ALPHA). Licencia: GPLv3 (ver `LICENSE`), como exige Moodle para sus plugins.
 
+> **La versión 0.8.0 parte de 0.6.0 y cambia el nombre del proyecto a Plugin Grade My Exam.** No incluye el proveedor Ollama de 0.7.0.
+>
 > **Desde la 0.6.0 la evaluación sigue la rúbrica del profesor:** la de Moodle, un contexto escrito o archivos (rúbrica, solucionario), preparados una vez con «Preparar rúbrica con IA» ([guía, paso 6](docs/instalacion-autonoma.md#6-opcional-rúbrica-y-contexto-del-profesor)).
 >
 > **Desde la 0.5.0 el plugin es autónomo:** con el proveedor «Gemini (directo)» hace todo dentro de Moodle y basta con instalar el zip y poner la clave de Gemini ([guía](docs/instalacion-autonoma.md)). El servicio `php-service/` queda como proveedor opcional.
@@ -24,7 +26,7 @@ Trabajo de grado. Estado: prototipo (madurez ALPHA). Licencia: GPLv3 (ver `LICEN
 ## Estructura
 
 ```
-auto-evaluar/
+Plugin_GradeMyExam/
 ├── moodle-plugin/aiocr/   código fuente del plugin (única fuente de verdad)
 ├── php-service/           servicio externo opcional (proveedor «Servicio externo»), con sus pruebas
 ├── docker/                entorno completo en contenedores y prueba de punta a punta
