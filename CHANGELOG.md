@@ -8,28 +8,20 @@ Cada versión indica:
 
 Cómo actualizar paso a paso: [docs/actualizacion.md](docs/actualizacion.md).
 
-## 0.7.0 (plugin `2026111101`): modelo local (Gemma con Ollama), sin claves
+## 0.8.0 (plugin `2026113000`): Plugin Grade My Exam
+
+Esta versión parte del tag `v0.6.0` y cambia el nombre visible del proyecto a **Plugin Grade My Exam**. No contiene el modelo local con Ollama incorporado en `v0.7.0`. Las menciones de «Auto Evaluar» en las entradas anteriores describen el nombre que tenía cada versión.
 
 ### Cambios
 
-- **Proveedor nuevo «Modelo local (Ollama, p. ej. Gemma), sin clave»** (`ollama_adapter`). Evalúa dentro de Moodle con un modelo propio, por ejemplo Gemma 4 31B, servido con Ollama en el mismo servidor o en otro de la red. No usa claves ni tokens y las entregas no van a Google. Pensado para pruebas y comparación con Gemini, que sigue disponible.
-- **Algoritmo original para el modelo local:** como no lee PDF, cada página se convierte en imagen (Ghostscript configurado en Moodle o la extensión imagick) y se transcribe por separado; luego se evalúa con las mismas reglas, la rúbrica del profesor y los bloques separados de la 0.6.0.
-- **Código común:** `adaptador_modelo` reúne lo de Moodle (archivos, límites, candados, registro); `gemini_adapter` y `ollama_adapter` solo dicen qué modelo usan. El evaluador trabaja con la interfaz `modelo_ia` (`cliente_gemini` y el nuevo `cliente_ollama`). `rasterizador` convierte PDF en imágenes.
-- **Ajustes nuevos:** URL de Ollama, modelo, tiempo de espera por llamada (600 s), ventana de contexto (16384) y resolución de las páginas (150 DPI). La página de ajustes dice si el servidor puede convertir PDF.
-- «Preparar rúbrica con IA» usa el modelo del proveedor elegido.
-- Privacidad: se declara el envío al servidor de Ollama.
-- Guía nueva: [docs/modelo-local-gemma.md](docs/modelo-local-gemma.md) (requisitos, Ollama, Seguridad HTTP, Ghostscript).
+- Nuevo nombre en la interfaz de Moodle (español e inglés), las guías, los mensajes del servicio y el nombre predeterminado del sitio Docker para instalaciones nuevas.
+- El plugin y el servicio pasan a `0.8.0`. El número interno de Moodle sube a `2026113000` para permitir la actualización desde `0.7.0`. No cambian las tablas ni los datos guardados.
+- Los identificadores técnicos `assignfeedback_aiocr`, `AutoEvaluar` y `auto-evaluar` de Composer y Docker se conservan para mantener la compatibilidad con instalaciones existentes.
 
-### Probado
+### Al actualizar
 
-- Pruebas automáticas del cliente de Ollama y del evaluador página por página (75 en total).
-- En el Moodle local, con un **Ollama simulado**: la evaluación llega con instrucciones de sistema, `num_ctx`, el contexto del profesor y sin clave; un PDF sin conversor da un mensaje claro; Moodle bloquea el puerto 11434 hasta permitirlo en «Seguridad HTTP».
-- **No probado con Gemma real ni con Ghostscript.** El PC de desarrollo (11,8 GB de RAM, GPU de 2 GB) no puede correr Gemma 4 31B.
-
-### Al actualizar desde 0.6.0
-
-1. Despliega el plugin y ejecuta la actualización de Moodle (no hay cambios de tablas). El proveedor no cambia.
-2. Para usar Gemma: sigue [docs/modelo-local-gemma.md](docs/modelo-local-gemma.md).
+1. Si en `0.7.0` elegiste «Modelo local (Ollama)», cambia primero el proveedor a «Gemini (directo)» o «Servicio externo» y configura su clave. `0.8.0` no incluye Ollama; dejarlo seleccionado produce un error de proveedor desconocido. Elige el proveedor deliberadamente antes de evaluar entregas.
+2. Despliega el plugin y el servicio de esta versión, actualiza Moodle y purga las cachés para ver el nuevo nombre. `docker/.env` existente conserva el nombre de sitio anterior: cambia `MOODLE_SITE_NAME` manualmente si también quieres renombrar ese sitio.
 
 ## 0.6.0 (plugin `2026111100`): rúbrica y contexto del profesor
 
@@ -77,9 +69,9 @@ Cómo actualizar paso a paso: [docs/actualizacion.md](docs/actualizacion.md).
 
 | Plugin | Servicio | Resultado |
 |---|---|---|
-| 0.5.0 (Gemini directo) | ninguno | Probado en el Moodle local con Gemini real (texto en línea, PDF de 1 y 2 páginas, entrega mixta, PDF escaneado real, límites de páginas, tamaño y tipo) con el servicio apagado |
-| 0.5.0 (Servicio externo) | 0.4.0 o 0.5.0 | Mismo contrato (el plugin envía además `fileid`, que el servicio ignora) |
-| 0.4.0 | 0.5.0 | Mismo contrato |
+| 0.5.0 (Gemini directo) | ninguno | ✅ Probado en el Moodle local con Gemini real (texto en línea, PDF de 1 y 2 páginas, entrega mixta, PDF escaneado real, límites de páginas, tamaño y tipo) con el servicio apagado |
+| 0.5.0 (Servicio externo) | 0.4.0 o 0.5.0 | ✅ Mismo contrato (el plugin envía además `fileid`, que el servicio ignora) |
+| 0.4.0 | 0.5.0 | ✅ Mismo contrato |
 
 ### Al actualizar desde 0.4.0
 
@@ -121,10 +113,10 @@ El código del plugin no cambia: solo sube su número de versión para ir a la p
 
 | Plugin | Servicio | Resultado |
 |---|---|---|
-| 0.4.0 | 0.4.0 (PHP) | Pruebas automáticas, y contra el Moodle local y Gemini reales en modo `directo`: texto en línea, PDF de 1 y 2 páginas, entrega mixta, límites de páginas y de tamaño) |
-| 0.3.0 | 0.4.0 (PHP) | Mismo contrato que el servicio 0.3.0 en Python |
-| 0.4.0 | 0.3.0 (Python) | Mismo contrato |
-| 0.2.0 | 0.4.0 (PHP) | Igual que con el servicio 0.3.0 |
+| 0.4.0 | 0.4.0 (PHP) | ✅ Pruebas automáticas, y contra el Moodle local y Gemini reales en modo `directo`: texto en línea, PDF de 1 y 2 páginas, entrega mixta, límites de páginas y de tamaño) |
+| 0.3.0 | 0.4.0 (PHP) | ✅ Mismo contrato que el servicio 0.3.0 en Python |
+| 0.4.0 | 0.3.0 (Python) | ✅ Mismo contrato |
+| 0.2.0 | 0.4.0 (PHP) | ✅ Igual que con el servicio 0.3.0 |
 
 ### Al actualizar desde 0.3.0 (Python)
 
@@ -155,9 +147,9 @@ El código del plugin no cambia: solo sube su número de versión para ir a la p
 
 | Plugin | Servicio | Resultado |
 |---|---|---|
-| 0.3.0 | 0.3.0 | Fuunciona |
-| 0.3.0 | 0.2.0 | Funciona, pero el servicio evalúa solo el primer archivo |
-| 0.2.0 | 0.3.0 | Funciona; el plugin 0.2.0 ya envía todos los archivos y el texto. Sin las correcciones de seguridad del plugin |
+| 0.3.0 | 0.3.0 | ✅ |
+| 0.3.0 | 0.2.0 | ✅ Funciona, pero el servicio evalúa solo el primer archivo |
+| 0.2.0 | 0.3.0 | ✅ Funciona; el plugin 0.2.0 ya envía todos los archivos y el texto. Sin las correcciones de seguridad del plugin |
 
 ### Al actualizar desde 0.2.0
 
@@ -185,9 +177,9 @@ El código del plugin no cambia: solo sube su número de versión para ir a la p
 
 | Plugin | Servicio | Resultado |
 |---|---|---|
-| 0.2.0 | 0.2.0 | Funciona |
-| 0.1.0 | 0.2.0 |  El servicio responde 401: el plugin viejo no envía la clave |
-| 0.2.0 | 0.1.0 (`RESTmain.py`) |  Funciona, pero sin ninguna de las protecciones nuevas |
+| 0.2.0 | 0.2.0 | ✅ |
+| 0.1.0 | 0.2.0 | ❌ El servicio responde 401: el plugin viejo no envía la clave |
+| 0.2.0 | 0.1.0 (`RESTmain.py`) | ⚠️ Funciona, pero sin ninguna de las protecciones nuevas |
 
 **Actualiza los dos.** El orden recomendado es primero el plugin y después el servicio, así no hay un momento en que el servicio pida una clave que el plugin aún no envía.
 
